@@ -164,3 +164,15 @@ header{position:relative;z-index:50}
   header #mobileMenuToggle,header #themeToggle{width:2.5rem!important;height:2.5rem!important}
   header .header-cta{padding-left:.7rem!important;padding-right:.7rem!important;font-size:.75rem!important;white-space:nowrap}
 }
+
+
+/* Menú móvil compacto: panel flotante, sin expandir el header */
+header:not(.fixed){position:relative;z-index:50}
+.mobile-nav{position:absolute!important;top:calc(100% - .15rem)!important;left:1rem!important;right:1rem!important;width:auto!important;margin:0!important;padding:.65rem!important;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem!important;max-height:min(58svh,25rem)!important;overflow-y:auto;overscroll-behavior:contain;border:1px solid rgb(148 163 184 / .24)!important;border-radius:1.15rem!important;background:rgb(7 13 31 / .97)!important;box-shadow:0 22px 55px rgb(2 8 30 / .32),0 4px 14px rgb(2 8 30 / .18)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.mobile-nav:not([hidden]){display:grid!important}.mobile-nav[hidden]{display:none!important}
+.mobile-nav a{display:flex;align-items:center;min-height:46px;padding:.65rem .7rem!important;border:1px solid transparent;border-radius:.8rem;color:#eaf0ff!important;font-size:.9rem;line-height:1.25;font-weight:650;text-decoration:none;background:rgb(255 255 255 / .045)}
+.mobile-nav a:hover,.mobile-nav a:focus-visible{background:rgb(255 255 255 / .11);border-color:rgb(147 177 255 / .2);color:#fff!important;outline:none}
+.mobile-nav a:focus-visible{box-shadow:0 0 0 2px #8aabff}
+@media(max-width:380px){.mobile-nav{grid-template-columns:1fr}.mobile-nav a{min-height:42px}}
+@media(prefers-reduced-motion:no-preference){.mobile-nav:not([hidden]){animation:mobileMenuIn .16s ease-out both}@keyframes mobileMenuIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:420px){header .brand-word{font-size:15px!important}header .brand-mark{width:2.35rem!important;height:2.35rem!important}header .header-actions{gap:.35rem!important}header #mobileMenuToggle,header #themeToggle{width:2.5rem!important;height:2.5rem!important}header .header-cta{padding-left:.7rem!important;padding-right:.7rem!important;font-size:.75rem!important;white-space:nowrap}}
