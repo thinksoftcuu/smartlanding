@@ -1,0 +1,30 @@
+
+  :root{
+    --c-bg: 246 248 252;
+    --c-card: 255 255 255;
+    --c-ink: 9 24 56;
+    --c-muted: 74 92 122;
+    --c-line: 219 227 242;
+  }
+  :root.dark{
+    --c-bg: 6 11 24;
+    --c-card: 12 21 43;
+    --c-ink: 235 241 255;
+    --c-muted: 152 171 205;
+    --c-line: 30 45 82;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:clip; }
+  img{ max-width:100%; }
+  @media (max-width:1023.5px){ header nav[aria-label="Principal"]{ display:none; } }
+  ::selection{ background:#2E5BFF; color:#fff; }
+
+  .tap{ min-height:44px; }
+  nav a{ padding:.55rem .35rem; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
