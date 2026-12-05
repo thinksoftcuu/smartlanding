@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Demo virtual · Smart Access Control</title>
+    <meta name="description" content="Demo virtual interactivo de Smart Access: abre los accesos de tu fraccionamiento, genera pases de visita con QR, paga cuotas, checa asistencia con huella y mira el tablero de la administración." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    
+    <link rel="stylesheet" href="assets/css/demo.css" />
+</head>>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-logo" src="img/logo-smart-access.png" alt="Smart Access Control" />
+        </div>
+        <a class="demo-tag" href="index.html" style="margin-left:0;text-decoration:none">← Volver a la página principal</a>
+        <span class="demo-tag"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a44 44 0 1 1-31.1 12.9"/><path d="M50 17a33 33 0 1 1-23.3 9.7"/><path d="M50 28a22 22 0 1 1-15.6 6.5"/><path d="M50 39a11 11 0 1 1-7.8 3.2"/><circle cx="50" cy="50" r="2.6"/></svg>Demostración virtual interactiva</span>
+      </header>
+
+      <section class="hero">
+        <svg class="hero-print" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a44 44 0 1 1-31.1 12.9"/><path d="M50 17a33 33 0 1 1-23.3 9.7"/><path d="M50 28a22 22 0 1 1-15.6 6.5"/><path d="M50 39a11 11 0 1 1-7.8 3.2"/><circle cx="50" cy="50" r="2.6"/></svg>
+        <h1>Tu caseta, en vivo, <em>desde el celular</em>.</h1>
+        <p>Prueba la app como la usaría la administración de tu fraccionamiento: abre los accesos y mira la pluma levantarse, envía una alerta de emergencia y checa asistencia con huella. Todo funciona, tócalo todo.</p>
+      </section>
+
+      <nav class="toggle" aria-label="Cambiar vista de la demostración">
+        <button type="button" id="tabAccesos" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Accesos
+        </button>
+        <button type="button" id="tabAsistencias" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 11a3 3 0 1 0-3-3"/><path d="M5.5 10.5A8 8 0 0 1 19 6.6"/><path d="M4 15a8 8 0 0 0 13.5 5.9"/><path d="M12 12v4"/></svg>
+          Asistencias
+        </button>
+        <button type="button" id="tabAdmin" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 19a9 9 0 1 1 15 0"/><path d="M12 14.5 15.8 10"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+          Administrador
+        </button>
+      </nav>
+
+      <!-- ================= VISTA ACCESOS ================= -->
+      <main id="viewAccesos">
+        <div class="stage">
+          <div class="col-main">
+            <section class="card" id="sceneCard" aria-label="Vista en vivo de la caseta">
+              <div class="card-head">
+                <h2>Caseta · Acceso principal</h2>
+                <span class="live-badge"><i></i>EN VIVO</span>
+              </div>
+              <div class="scene-wrap">
+                <svg viewBox="0 0 640 360" role="img" aria-label="Ilustración animada de la caseta de acceso con pluma vehicular">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#bcd6ff"/><stop offset="1" stop-color="#eaf2ff"/>
+                    </linearGradient>
+                    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#5a6880"/><stop offset="1" stop-color="#46536e"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="640" height="360" fill="url(#sky)"/>
+                  <circle cx="556" cy="52" r="24" fill="#ffd66e"/>
+                  <g fill="#ffffff" opacity=".85">
+                    <ellipse cx="120" cy="52" rx="42" ry="13"/><ellipse cx="152" cy="44" rx="30" ry="11"/>
+                    <ellipse cx="330" cy="34" rx="36" ry="10"/><ellipse cx="356" cy="28" rx="24" ry="8"/>
+                  </g>
+                  <!-- houses in the back -->
+                  <g>
+                    <rect x="26" y="128" width="86" height="62" rx="4" fill="#dfe9fb"/>
+                    <path d="M20 130 L69 102 L118 130 Z" fill="#8fb0e8"/>
+                    <rect x="58" y="152" width="22" height="38" rx="3" fill="#7d9bd6"/>
+                    <rect x="132" y="140" width="70" height="50" rx="4" fill="#e8f0fd"/>
+                    <path d="M127 142 L167 118 L207 142 Z" fill="#a9c2ee"/>
+                  </g>
+                  <!-- trees -->
+                  <g>
+                    <rect x="238" y="150" width="7" height="34" rx="3" fill="#8a6b48"/>
+                    <circle cx="241" cy="136" r="24" fill="#4caf7d"/><circle cx="222" cy="148" r="16" fill="#5cb98a"/><circle cx="260" cy="148" r="16" fill="#3f9e6e"/>
+                    <rect x="30" y="196" width="6" height="28" rx="3" fill="#8a6b48"/>
+                    <circle cx="33" cy="184" r="19" fill="#4caf7d"/>
+                  </g>
+                  <!-- ground / road -->
+                  <rect x="0" y="238" width="640" height="122" fill="#77839c"/>
+                  <rect x="0" y="238" width="640" height="10" fill="#93a1ba"/>
+                  <rect x="0" y="300" width="640" height="60" fill="#66738d"/>
+                  <g fill="#f5d76e" opacity=".9">
+                    <rect x="20" y="322" width="52" height="6" rx="3"/><rect x="150" y="322" width="52" height="6" rx="3"/>
+                    <rect x="280" y="322" width="52" height="6" rx="3"/><rect x="410" y="322" width="52" height="6" rx="3"/>
+                    <rect x="540" y="322" width="52" height="6" rx="3"/>
+                  </g>
+                  <rect x="0" y="224" width="640" height="16" fill="#57a773"/>
+                  <!-- fence -->
+                  <g stroke="#9fb4d8" stroke-width="4">
+                    <line x1="0" y1="196" x2="384" y2="196"/><line x1="0" y1="216" x2="384" y2="216"/>
+                    <line x1="150" y1="196" x2="384" y2="196"/><line x1="150" y1="216" x2="384" y2="216"/>
+                  </g>
+                  <g fill="#7d94bd">
+                    <rect x="8" y="186" width="7" height="46" rx="2"/><rect x="52" y="186" width="7" height="46" rx="2"/>
+                    <rect x="170" y="186" width="7" height="46" rx="2"/><rect x="240" y="186" width="7" height="46" rx="2"/>
+                    <rect x="310" y="186" width="7" height="46" rx="2"/><rect x="380" y="186" width="7" height="46" rx="2"/>
+                  </g>
+                  <!-- pedestrian gate: reja peatonal junto a la caseta, junto al poste de la pluma -->
+                  <text x="410" y="180" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing=".06em" fill="#42557a">PUERTA PEATONAL</text>
+                  <g id="pedGate">
+                    <rect x="388" y="190" width="44" height="46" rx="3" fill="#c9dbfa" stroke="#7d94bd" stroke-width="3"/>
+                    <line x1="388" y1="213" x2="432" y2="213" stroke="#7d94bd" stroke-width="3"/>
+                    <line x1="399" y1="190" x2="399" y2="236" stroke="#7d94bd" stroke-width="2"/>
+                    <line x1="421" y1="190" x2="421" y2="236" stroke="#7d94bd" stroke-width="2"/>
+                    <circle cx="426" cy="213" r="3.4" fill="#42557a"/>
+                  </g>
+                  <rect x="380" y="184" width="8" height="52" rx="2" fill="#5b6f96"/>
+                  <!-- guard booth -->
+                  <g>
+                    <rect x="492" y="128" width="118" height="110" rx="8" fill="#eef3fd" stroke="#c3d3f2" stroke-width="2"/>
+                    <rect x="482" y="112" width="138" height="20" rx="7" fill="#0f3aa8"/>
+                    <rect x="506" y="146" width="52" height="44" rx="5" fill="#9fc2f5"/>
+                    <rect x="506" y="146" width="52" height="44" rx="5" fill="none" stroke="#5f7fb8" stroke-width="2"/>
+                    <line x1="532" y1="146" x2="532" y2="190" stroke="#5f7fb8" stroke-width="2"/>
+                    <rect x="572" y="146" width="26" height="92" rx="4" fill="#d7e4fa"/>
+                    <circle cx="592" cy="196" r="3" fill="#42557a"/>
+                    <circle id="beaconLight" cx="551" cy="102" r="8" fill="#ffb020"/>
+                    <rect x="547" y="108" width="8" height="7" fill="#42557a"/>
+                  </g>
+                  <!-- barrier post -->
+                  <g>
+                    <rect x="436" y="192" width="34" height="66" rx="6" fill="#22355e"/>
+                    <rect x="436" y="192" width="34" height="14" rx="6" fill="#31497c"/>
+                    <circle class="tl-dot" id="tlRed" cx="453" cy="222" r="5.5" fill="#ff5a4e"/>
+                    <circle class="tl-dot" id="tlGreen" cx="453" cy="238" r="5.5" fill="#39507c"/>
+                  </g>
+                  <!-- barrier arm -->
+                  <g id="armGroup">
+                    <rect x="128" y="188" width="330" height="15" rx="7.5" fill="#ffffff" stroke="#c8d4ea" stroke-width="1.5"/>
+                    <g fill="#e5484d">
+                      <rect x="150" y="188" width="30" height="15"/><rect x="216" y="188" width="30" height="15"/>
+                      <rect x="282" y="188" width="30" height="15"/><rect x="348" y="188" width="30" height="15"/>
+                      <rect x="414" y="188" width="30" height="15"/>
+                    </g>
+                    <rect x="128" y="188" width="330" height="15" rx="7.5" fill="none" stroke="#c8d4ea" stroke-width="1.5"/>
+                  </g>
+                  <circle cx="453" cy="196" r="11" fill="#31497c" stroke="#eaf0fd" stroke-width="3"/>
+                  <!-- pedestrian figure: cuerpo articulado; piernas y brazos se
+                       animan por JS con un ciclo de caminata (ver walkPerson*) -->
+                  <g id="walker" opacity="0">
+                    <ellipse cx="0" cy="7" rx="11" ry="2.6" fill="rgba(20,32,58,.28)"/>
+                    <g id="walkerBody">
+                      <line class="limb" id="legBack" x1="1.6" y1="-12" x2="2.4" y2="4" stroke="#0a2472" stroke-width="4.2" stroke-linecap="round"/>
+                      <line class="limb" id="armBack" x1="0" y1="-23" x2="5" y2="-13" stroke="#0a2472" stroke-width="3.8" stroke-linecap="round"/>
+                      <line x1="0" y1="-25" x2="0" y2="-12" stroke="#0f3aa8" stroke-width="5" stroke-linecap="round"/>
+                      <line class="limb" id="legFront" x1="-1.6" y1="-12" x2="-2.4" y2="4" stroke="#0f3aa8" stroke-width="4.2" stroke-linecap="round"/>
+                      <line class="limb" id="armFront" x1="0" y1="-23" x2="-5" y2="-13" stroke="#1663e8" stroke-width="3.8" stroke-linecap="round"/>
+                      <circle cx="0" cy="-31" r="6.2" fill="#0f3aa8"/>
+                    </g>
+                  </g>
+                  <!-- car: el dibujo original miraba a la izquierda (faro amarillo
+                       atrás del sentido de avance); se voltea dentro del grupo para
+                       que el frente apunte a la derecha, hacia la pluma y la salida -->
+                  <g id="car" opacity="0">
+                    <g transform="translate(105 0) scale(-1 1)">
+                    <path d="M2 30 Q3 16 18 13 L30 4 Q34 1 44 1 L62 1 Q71 1 78 6 L90 13 Q102 16 103 27 L103 33 Q103 38 96 38 L9 38 Q2 38 2 31 Z" fill="#27407a"/>
+                    <path d="M33 12 L42 5 Q44 3.6 48 3.6 L58 3.6 L58 12 Z" fill="#bcd6ff"/>
+                    <path d="M62 3.6 L66 3.6 Q71 3.6 76 7 L84 12 L62 12 Z" fill="#bcd6ff"/>
+                    <rect x="6" y="24" width="8" height="5" rx="2" fill="#ffd66e"/>
+                    <rect x="92" y="24" width="8" height="5" rx="2" fill="#ff7a72"/>
+                    <circle cx="26" cy="38" r="8" fill="#141d31"/><circle cx="26" cy="38" r="3.6" fill="#8fa5cc"/>
+                    <circle cx="80" cy="38" r="8" fill="#141d31"/><circle cx="80" cy="38" r="3.6" fill="#8fa5cc"/>
+                    </g>
+                  </g>
+                  <!-- QR flotante: solo aparece en el flujo de VISITAS -->
+                  <g id="qrFloat" aria-hidden="true">
+                    <rect x="296" y="166" width="76" height="76" rx="12" fill="#ffffff" stroke="#c8d4ea" stroke-width="2"/>
+                    <svg id="qrFloatSvg" x="305" y="175" width="58" height="58" viewBox="0 0 25 25"></svg>
+                    <rect id="qrScanLine" x="301" y="171" width="66" height="4" rx="2" fill="#2f7df6"/>
+                    <g id="qrCheck">
+                      <rect x="270" y="248" width="128" height="27" rx="13.5" fill="#e2f7ec" stroke="#9fe8c3" stroke-width="1.5"/>
+                      <circle cx="285" cy="261.5" r="8.5" fill="#0da35e"/>
+                      <path d="M281.4 261.5 l2.6 2.6 4.6-5.2" stroke="#ffffff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <text x="299" y="266" font-size="12" font-weight="800" fill="#067647">QR verificado</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="scene-foot">
+                <span class="scene-status" id="sceneStatus"><i></i><span id="sceneStatusText">Pluma cerrada · Todo en orden</span></span>
+                <span class="tip">Toca «Abrir» en el teléfono y mira la pluma.</span>
+              </div>
+            </section>
+
+            <section class="card log-card" aria-label="Registro de actividad">
+              <div class="card-head">
+                <h2>Actividad reciente</h2>
+                <span class="hint">Se registra sola, con hora exacta</span>
+              </div>
+              <ul class="log-list" id="logList"></ul>
+            </section>
+          </div>
+
+          <div class="phone-col">
+            <div class="phone" id="phone">
+              <div class="screen">
+                <div class="notch"></div>
+                <div class="statusbar">
+                  <span id="phoneClock">--:--</span>
+                  <span class="sicons" aria-hidden="true">
+                    <svg width="17" height="12" viewBox="0 0 17 12" fill="#0d1b33"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+                    <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="20" height="11" rx="3.5" fill="none" stroke="#0d1b33" opacity=".4"/><rect x="2.5" y="2.5" width="12" height="7" rx="2" fill="#0d1b33"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="#0d1b33" opacity=".4"/></svg>
+                  </span>
+                </div>
+                <div class="app" id="app">
+                  <div class="app-head">
+                    <div>
+                      <h2>Hola</h2>
+                      <p>Panel de administración</p>
+                    </div>
+                    <img class="app-logo" src="assets/images/logo-icon.png" alt="" aria-hidden="true" />
+                  </div>
+
+                  <button type="button" class="app-alert" id="appAlert" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg>
+                    <span>Alerta de emergencia enviada<small>Residentes y administración notificados · Toca para cerrar</small></span>
+                  </button>
+
+                  <h3>Mis accesos</h3>
+                  <p class="sub">Toca uno en línea para abrir</p>
+
+                  <article class="access-card" data-access="RESIDENTES" data-kind="car">
+                    <div class="ac-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l1.6-5.2A2 2 0 0 1 7.5 8.3h9a2 2 0 0 1 1.9 1.5L20 15"/><rect x="3" y="15" width="18" height="4.5" rx="1.6"/><circle cx="7.2" cy="19.5" r="1.7"/><circle cx="16.8" cy="19.5" r="1.7"/></svg></div>
+                    <div class="ac-info"><h4>RESIDENTES</h4><p>Acceso vehicular</p><p class="ac-place">Entrada principal</p></div>
+                    <div class="ac-side">
+                      <span class="badge"><i></i><span class="badge-text">En línea</span></span>
+                      <button type="button" class="open-btn">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                  </article>
+
+                  <article class="access-card" data-access="VISITAS" data-kind="car">
+                    <div class="ac-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.6" cy="11" r="2"/><path d="M5.8 16.6c.6-1.7 1.5-2.5 2.8-2.5s2.2.8 2.8 2.5"/><path d="M14.5 9.5h4M14.5 13h4"/></svg></div>
+                    <div class="ac-info"><h4>VISITAS</h4><p>Acceso vehicular</p><p class="ac-place">Entrada principal</p></div>
+                    <div class="ac-side">
+                      <span class="badge"><i></i><span class="badge-text">En línea</span></span>
+                      <button type="button" class="open-btn">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                  </article>
+
+                  <article class="access-card" data-access="PEATONAL" data-kind="walk">
+                    <div class="ac-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.6" r="1.9" fill="currentColor" stroke="none"/><path d="M12.6 8.2 9.8 12l1 3.4-2.3 4.1M12.6 8.2l2.3 2 2.6.7M12.6 8.2l.7 4.4 2.4 2.2 1 4.4M10.8 15.4l3.4-.6"/></svg></div>
+                    <div class="ac-info"><h4>PEATONAL</h4><p>Puerta peatonal</p><p class="ac-place">Entrada principal</p></div>
+                    <div class="ac-side">
+                      <span class="badge"><i></i><span class="badge-text">En línea</span></span>
+                      <button type="button" class="open-btn">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                  </article>
+
+                  <h3>Emergencia</h3>
+                  <p class="sub">Mantén 3 segundos · solo si es necesario</p>
+                  <button type="button" class="emergency" id="emergencyBtn" aria-label="Alerta de emergencia. Mantén presionado 3 segundos para enviarla.">
+                    <span class="ring-wrap" aria-hidden="true">
+                      <svg class="ring" width="58" height="58" viewBox="0 0 58 58">
+                        <circle class="ring-bg" cx="29" cy="29" r="26" fill="none" stroke-width="4"/>
+                        <circle class="ring-fg" id="ringFg" cx="29" cy="29" r="26" fill="none" stroke-width="4" stroke-dasharray="163.4" stroke-dashoffset="163.4"/>
+                      </svg>
+                      <span class="ring-core"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 3h6.8L21 8.6v6.8L15.4 21H8.6L3 15.4V8.6Z"/><rect x="10.9" y="7.4" width="2.3" height="6.2" rx="1.15" fill="#fff"/><circle cx="12.05" cy="16.7" r="1.35" fill="#fff"/></svg></span>
+                    </span>
+                    <span>
+                      <span class="e-title">Alerta de emergencia</span>
+                      <span class="e-sub">Notifica a residentes y administración</span>
+                      <span class="e-hint" id="eHint">Mantén presionado 3 s</span>
+                    </span>
+                  </button>
+
+                  <h3>Acciones rápidas</h3>
+                  <p class="sub">Atajos para administrar</p>
+                  <div class="quick">
+                    <button type="button" id="qaQr">
+                      <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM17.5 17.5h3v3h-3z"/></svg></span>
+                      Invitación QR
+                    </button>
+                    <button type="button" id="qaReports">
+                      <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M11 20V4M17 20v-8"/><path d="M3.5 20h17"/></svg></span>
+                      Reportes
+                    </button>
+                    <button type="button" id="qaUsers">
+                      <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.8-3 2.8-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.4 15.2c2 .3 3.4 1.7 4 4.1"/></svg></span>
+                      Usuarios
+                    </button>
+                    <button type="button" id="qaPay">
+                      <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg></span>
+                      Pagar cuota
+                    </button>
+                  </div>
+
+                  <div class="toast" id="toast" hidden></div>
+                </div>
+                <nav class="tabbar" aria-hidden="true">
+                  <span class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.8V20h11.6V9.8"/></svg>Inicio</span>
+                  <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.5-6.6L20 5l-.7 3.4c.5 1.1.7 2.3.7 3.6Z"/></svg>Mensajes</span>
+                  <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM17.5 17.5h3v3h-3z"/></svg>QR</span>
+                  <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="8.4" r="3.6"/><path d="M5.4 20c.9-3.6 3.4-5.4 6.6-5.4s5.7 1.8 6.6 5.4"/></svg>Perfil</span>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ================= VISTA ASISTENCIAS ================= -->
+      <main id="viewAsistencias" hidden>
+        <div class="stage">
+          <div class="col-main">
+            <section class="card records-card" aria-label="Registros de asistencia de hoy">
+              <div class="card-head">
+                <h2>Registros de hoy</h2>
+                <span class="hint">Personal de caseta y servicios</span>
+              </div>
+              <div class="records-stats">
+                <div class="stat"><strong id="statOnSite">2</strong><span>En sitio ahora</span></div>
+                <div class="stat"><strong id="statChecks">2</strong><span>Checadas de hoy</span></div>
+                <div class="stat"><strong>0</strong><span>Retardos hoy</span></div>
+              </div>
+              <ul class="record-list" id="recordList">
+                <li>
+                  <span class="rec-icon in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M13 6l6 6-6 6"/></svg></span>
+                  <div class="rec-main"><strong>Entrada registrada</strong><span>Guardia de caseta · Huella verificada</span></div>
+                  <span class="rec-time">07:58</span>
+                </li>
+                <li>
+                  <span class="rec-icon in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M13 6l6 6-6 6"/></svg></span>
+                  <div class="rec-main"><strong>Entrada registrada</strong><span>Personal de limpieza · Huella verificada</span></div>
+                  <span class="rec-time">08:03</span>
+                </li>
+              </ul>
+            </section>
+            <section class="card how-card" aria-label="Cómo funciona">
+              <div class="card-head"><h2>Así de simple es checar</h2></div>
+              <ul class="log-list">
+                <li><span class="log-dot green"></span><span class="log-text">El personal toca «Checar» en el reloj checador.<span class="log-time">Sin tarjetas que se pierden ni listas en papel</span></span></li>
+                <li><span class="log-dot"></span><span class="log-text">La huella verifica la identidad en segundos.<span class="log-time">Nadie puede checar por otro</span></span></li>
+                <li><span class="log-dot amber"></span><span class="log-text">Horas, retardos e incidencias quedan listos para nómina.<span class="log-time">Reportes automáticos, sin capturar nada a mano</span></span></li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="term-col">
+            <div class="terminal" aria-label="Reloj checador biométrico">
+              <div class="term-screen">
+                <div class="term-brand">
+                  <img src="assets/images/logo-icon.png" alt="" aria-hidden="true" />
+                  Smart Access · Asistencias
+                </div>
+                <div class="term-clock" id="termClock">--:--</div>
+                <div class="term-date" id="termDate"></div>
+                <div class="finger-zone" id="fingerZone">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M50 6a44 44 0 1 1-31.1 12.9"/>
+                    <path d="M50 17a33 33 0 1 1-23.3 9.7"/>
+                    <path d="M50 28a22 22 0 1 1-15.6 6.5"/>
+                    <path d="M50 39a11 11 0 1 1-7.8 3.2"/>
+                    <circle cx="50" cy="50" r="2.6"/>
+                  </svg>
+                  <div class="scanline"></div>
+                  <div class="finger-check"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></svg></span></div>
+                </div>
+                <p class="term-status" id="termStatus">Listo para checar</p>
+                <button type="button" class="check-btn" id="checkBtn">Checar entrada</button>
+              </div>
+              <div class="term-base"><i></i>RELOJ CHECADOR BIOMÉTRICO · EN LÍNEA</div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ================= VISTA ADMINISTRADOR ================= -->
+      <main id="viewAdmin" hidden>
+        <div class="admin-grid">
+          <div class="admin-col">
+            <section class="card board-card" aria-label="Tablero del administrador">
+              <div class="card-head">
+                <h2>Tablero del administrador</h2>
+                <span class="hint">El pulso del fraccionamiento, en tiempo real</span>
+                <button type="button" class="report-btn" id="reportBtn" aria-expanded="false" aria-controls="reportCard">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M11 20V4M17 20v-8"/><path d="M3.5 20h17"/></svg>
+                  <span id="reportBtnText">Ver reporte</span>
+                </button>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi good" id="kpiCardCorriente">
+                  <strong id="kpiCorriente">96</strong>
+                  <span class="kpi-label">Residentes al corriente</span>
+                  <span class="kpi-sub">de 120 residencias</span>
+                </div>
+                <div class="kpi warn" id="kpiCardPendientes">
+                  <strong id="kpiPendientes">8</strong>
+                  <span class="kpi-label">Pagos pendientes</span>
+                  <span class="kpi-sub">cuotas por cobrar</span>
+                </div>
+                <div class="kpi danger">
+                  <strong id="kpiBloqueadas">3</strong>
+                  <span class="kpi-label">Cuentas bloqueadas</span>
+                  <span class="kpi-sub">por adeudo vencido</span>
+                </div>
+                <div class="kpi">
+                  <strong id="kpiAccesos">214</strong>
+                  <span class="kpi-label">Accesos hoy</span>
+                  <span class="kpi-sub">entradas y salidas registradas</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card month-card" aria-label="Pagos del mes">
+              <div class="card-head">
+                <h2>Pagos del mes</h2>
+                <span class="hint js-month"></span>
+              </div>
+              <div class="money-row">
+                <div class="money-stat"><span class="money-label">Cobrado</span><strong class="money-ok" id="mCobrado">$81,600</strong></div>
+                <div class="money-stat"><span class="money-label">Pendiente</span><strong class="money-warn" id="mPendiente">$20,400</strong></div>
+                <div class="money-stat"><span class="money-label">Total a cobrar</span><strong id="mTotal">$102,000</strong></div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress"><div class="progress-fill" id="mFill"></div></div>
+                <div class="progress-meta"><span><strong id="mPct">80% de cobranza</strong></span><span id="mCasas">96 de 120 casas al corriente</span></div>
+              </div>
+              <h3 class="subhead">Cobrado por método</h3>
+              <div class="method-list">
+                <div class="method-row"><span class="method-name">Tarjeta</span><div class="method-bar"><i id="mbTarjeta"></i></div><strong id="mTarjeta">$42,500</strong><span class="method-pct" id="mpTarjeta">52%</span></div>
+                <div class="method-row"><span class="method-name">Transferencia</span><div class="method-bar"><i id="mbTransferencia"></i></div><strong id="mTransferencia">$28,300</strong><span class="method-pct" id="mpTransferencia">35%</span></div>
+                <div class="method-row"><span class="method-name">Efectivo</span><div class="method-bar"><i id="mbEfectivo"></i></div><strong id="mEfectivo">$10,800</strong><span class="method-pct" id="mpEfectivo">13%</span></div>
+              </div>
+            </section>
+
+            <section class="card overdue-card" aria-label="Cartera vencida">
+              <div class="card-head">
+                <h2>Cartera vencida</h2>
+                <span class="hint">Adeudos fuera de fecha, por antigüedad</span>
+              </div>
+              <div class="records-stats">
+                <div class="stat"><strong>$34,000</strong><span>Total vencido</span></div>
+                <div class="stat"><strong>17</strong><span>Casas con adeudo</span></div>
+                <div class="stat"><strong>3</strong><span>Bloqueadas por adeudo</span></div>
+              </div>
+              <div class="aging-list">
+                <div class="aging-row"><span class="aging-dot" style="background:#f79009"></span><span class="a-label">1 a 30 días</span><span class="a-count">9 casas</span><strong>$10,200</strong></div>
+                <div class="aging-row"><span class="aging-dot" style="background:#dc6803"></span><span class="a-label">31 a 60 días</span><span class="a-count">5 casas</span><strong>$11,050</strong></div>
+                <div class="aging-row"><span class="aging-dot" style="background:#d92d20"></span><span class="a-label">Más de 60 días</span><span class="a-count">3 casas</span><strong>$12,750</strong></div>
+              </div>
+              <h3 class="subhead">Casas con mayor adeudo</h3>
+              <ul class="debt-list" id="debtList"></ul>
+            </section>
+          </div>
+
+          <div class="admin-col2">
+            <section class="card due-card" aria-label="Próximos vencimientos">
+              <div class="card-head">
+                <h2>Próximos vencimientos</h2>
+                <span class="hint">Cargos que vienen</span>
+              </div>
+              <ul class="due-list" id="dueList"></ul>
+            </section>
+
+            <section class="card pay-card" aria-label="Pagos recientes">
+              <div class="card-head">
+                <h2>Pagos recientes</h2>
+                <span class="hint">Toca «Pagar» en un pago pendiente y cóbralo en segundos</span>
+              </div>
+              <ul class="pay-list" id="payList"></ul>
+            </section>
+
+            <section class="card report-card" id="reportCard" hidden aria-label="Reporte del mes">
+              <div class="card-head">
+                <h2>Reporte del mes</h2>
+                <span class="hint" id="reportMonth"></span>
+              </div>
+              <div class="report-rows">
+                <div class="report-row"><span>Pagos recibidos este mes</span><strong id="repRecibidos">342</strong></div>
+                <div class="report-row"><span>Residencias con adeudo (morosos)</span><strong id="repMorosos">24</strong></div>
+                <div class="report-row"><span>Cuentas bloqueadas</span><strong id="repBloqueadas">3</strong></div>
+                <div class="report-row"><span>Accesos registrados hoy</span><strong id="repAccesos">214</strong></div>
+              </div>
+              <p class="report-note">Cada pago se refleja al instante en el tablero: no se pierde dinero y las cuentas siempre salen claras.</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="pay-overlay" id="adminPayOverlay" hidden>
+          <div class="pay-sheet-card" role="dialog" aria-modal="true" aria-labelledby="adminPayTitle">
+            <div class="pay-head">
+              <span class="pay-brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a44 44 0 1 1-31.1 12.9"/><path d="M50 17a33 33 0 1 1-23.3 9.7"/><path d="M50 28a22 22 0 1 1-15.6 6.5"/><path d="M50 39a11 11 0 1 1-7.8 3.2"/><circle cx="50" cy="50" r="2.6"/></svg></span>
+              <h4 id="adminPayTitle">Cobrar pago</h4>
+              <button type="button" class="pay-close" id="adminPayClose" aria-label="Cerrar">×</button>
+            </div>
+            <div id="adminPayBody">
+              <p class="pay-concept" id="adminPayConcept"></p>
+              <p class="pay-detail" id="adminPayDetail"></p>
+              <p class="pay-amount-big" id="adminPayAmount"></p>
+              <div class="pay-method">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+                <span>Tarjeta</span><span class="pay-dots">···· 4242</span>
+              </div>
+              <button type="button" class="pay-now" id="adminPayNow">Pagar ahora</button>
+            </div>
+            <div class="pay-success" id="adminPaySuccess" hidden>
+              <span class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></svg></span>
+              <p class="pay-success-title">Pago registrado</p>
+              <p class="pay-success-sub" id="adminPaySuccessSub"></p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="brand-foot">
+        <span><svg class="foot-print" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a44 44 0 1 1-31.1 12.9"/><path d="M50 17a33 33 0 1 1-23.3 9.7"/><path d="M50 28a22 22 0 1 1-15.6 6.5"/><path d="M50 39a11 11 0 1 1-7.8 3.2"/><circle cx="50" cy="50" r="2.6"/></svg>Smart Access Control · Control de accesos y asistencias</span>
+        <span><a href="https://smartaccess.mx" target="_blank" rel="noopener">smartaccess.mx</a> · <a href="tel:+526144400040">614 440 00 40</a></span>
+      </footer>
+    </div>
+
+    <!-- Modales a nivel de página: la hoja QR y la de pago viven fuera del
+         teléfono, sobre todo lo demás, cada una en su capa .page-modal con
+         fondo oscurecido propio solo alrededor de la tarjeta blanca. -->
+    <div class="page-modal" id="qrModal" hidden>
+      <div class="sheet" id="qrSheet" role="dialog" aria-modal="true" aria-label="Invitación QR" hidden>
+        <h4>Invitación QR</h4>
+        <span class="sheet-access">Acceso · VISITAS</span>
+        <div class="qr-box"><svg id="qrSvg" width="148" height="148" viewBox="0 0 25 25" aria-label="Código QR de invitación"></svg></div>
+        <div class="qr-code" id="qrCode">SA-0000</div>
+        <button type="button" class="use-qr" id="qrUse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM17.5 17.5h3v3h-3z"/></svg>
+          Usar este QR
+        </button>
+        <p class="sheet-how">Comparte este QR con tu visita; al llegar lo muestra en la caseta y se abre el acceso</p>
+        <button type="button" class="close-sheet" id="qrClose">Listo</button>
+      </div>
+    </div>
+    <div class="page-modal" id="payModal" hidden>
+      <div class="sheet" id="paySheet" role="dialog" aria-modal="true" aria-label="Pagar cuota" hidden>
+        <h4>Pagar cuota</h4>
+        <div id="paySheetBody">
+          <p class="pay-concept" id="paySheetConcept">Cuota de mantenimiento</p>
+          <p class="pay-amount-big" id="paySheetAmount">$850</p>
+          <div class="pay-method">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+            <span>Tarjeta</span><span class="pay-dots">···· 4242</span>
+          </div>
+          <button type="button" class="pay-now" id="payNowBtn">Pagar ahora</button>
+          <button type="button" class="pay-cancel" id="payCancelBtn">Cancelar</button>
+        </div>
+        <div class="pay-success" id="paySheetSuccess" hidden>
+          <span class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></svg></span>
+          <p class="pay-success-title">Pago registrado</p>
+          <p class="pay-success-sub">Tu cuota quedó al corriente. ¡Gracias!</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <script src="assets/js/demo.js"></script>
+</body>
+</html>
