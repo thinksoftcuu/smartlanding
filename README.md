@@ -9,7 +9,7 @@ Landing de Smart Access Control (smartaccess.mx): control de accesos para fracci
 - `asistencias.html` — Página del producto Asistencias.
 - `demo.html` — Demo virtual interactivo.
 - `politicas.html` — Aviso de privacidad y términos.
-- `politica.html` — URL de privacidad conservada para Google Play.
+- `politica.html` — URL de privacidad heredada para Google Play; marcada como noindex y canonical a `politicas.html`.
 
 ## Recursos
 
