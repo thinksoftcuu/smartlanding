@@ -5,10 +5,11 @@ Landing de Smart Access (smartaccess.mx): control de accesos para fraccionamient
 ## Contenido
 
 - `index.html` — Página principal (Home), autocontenida: incluye el hero con slider, las secciones Nosotros, Cómo funciona, ventajas para el administrador, Precios (Accesos desde $9,000 MXN + IVA y tabla de Asistencias) y Contacto. Tema claro por defecto con modo oscuro.
+- `politica.html` — Política de privacidad de Smart Access, en la URL que Google Play tiene registrada (https://smartaccess.mx/politica.html).
 
 ## Nota
 
-Este repositorio contiene por ahora solo la página principal exportada. Las subpáginas (Control de Accesos, Asistencias, Demo interactivo y Políticas) viven en el proyecto de Muse y se agregarán como archivos separados.
+Este repositorio contiene por ahora la página principal y la política de privacidad. Las subpáginas (Control de Accesos, Asistencias, Demo interactivo y Políticas) viven en el proyecto de Muse y se agregarán como archivos separados.
 
 ## Contacto
 
