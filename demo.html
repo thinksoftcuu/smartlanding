@@ -4,25 +4,84 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>Demo virtual · Smart Access Control</title>
-    <meta name="description" content="Demo virtual interactivo de Smart Access: abre los accesos de tu fraccionamiento, genera pases de visita con QR, paga cuotas, checa asistencia con huella y mira el tablero de la administración." />
+    <link rel="icon" type="image/png" href="assets/images/logo-icon.png" />
+    <title>Demo interactivo de control de accesos | Smart Access</title>
+    <meta name="description" content="Prueba el demo interactivo de Smart Access: simula apertura de accesos, pases de visita con QR, checadas biométricas y el tablero de administración." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     
     
     <link rel="stylesheet" href="assets/css/demo.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tailwind.config.js"></script>
+
+<link rel="canonical" href="https://smartaccess.mx/demo.html" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#071126" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Smart Access" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:title" content="Demo interactivo de control de accesos | Smart Access" />
+<meta property="og:description" content="Prueba el demo interactivo de Smart Access: simula apertura de accesos, pases de visita con QR, checadas biométricas y el tablero de administración." />
+<meta property="og:url" content="https://smartaccess.mx/demo.html" />
+<meta property="og:image" content="https://smartaccess.mx/assets/images/smart-access-panel.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Demo interactivo de control de accesos | Smart Access" />
+<meta name="twitter:description" content="Prueba el demo interactivo de Smart Access: simula apertura de accesos, pases de visita con QR, checadas biométricas y el tablero de administración." />
+<meta name="twitter:image" content="https://smartaccess.mx/assets/images/smart-access-panel.png" />
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Demo interactivo de Smart Access","url":"https://smartaccess.mx/demo.html","isPartOf":{"@type":"WebSite","name":"Smart Access","url":"https://smartaccess.mx/"}}</script>
 </head>
   <body>
+<header class="bg-navy-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between gap-3 py-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="Smart Access — página principal">
+        <span class="grid place-items-center brand-mark brand-mark w-10 h-10 rounded-xl bg-white shadow-card overflow-hidden">
+          <img src="assets/images/logo-icon.png" alt="" class="w-8 h-8 object-contain" />
+        </span>
+        <span class="leading-none">
+          <span class="block brand-word brand-word font-display font-bold text-[17px] tracking-tight text-white">smart access</span>
+          <span class="block text-[11px] font-semibold tracking-[.22em] uppercase text-brand-200">control</span>
+        </span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-5 text-[15px] font-semibold text-brand-100/90" aria-label="Principal">
+        <a href="index.html" class="hover:text-white">Inicio</a>
+        <a href="control-de-accesos.html" class="hover:text-white">Control de Accesos</a>
+        <a href="asistencias.html" class="hover:text-white">Asistencias · Checador</a>
+        <a href="demo.html" class="hover:text-white">Demo</a>
+        <a href="index.html#contacto" class="hover:text-white">Contacto</a>
+        <a href="politicas.html" class="hover:text-white">Políticas</a>
+      </nav>
+      <div class="header-actions flex items-center gap-2">
+        
+        <button type="button" id="mobileMenuToggle" aria-controls="mobileNav" aria-expanded="false" aria-label="Abrir menú" class="tap grid place-items-center brand-mark w-10 h-10 md:w-11 md:h-11 shrink-0 rounded-full border border-white/25 text-brand-100 hover:text-white transition-colors lg:hidden">
+          <svg class="menu-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-close hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <button type="button" id="themeToggle" aria-pressed="false" aria-label="Cambiar a modo oscuro" class="tap grid place-items-center brand-mark w-10 h-10 md:w-11 md:h-11 shrink-0 rounded-full border border-white/25 text-brand-100 hover:text-white transition-colors">
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="https://wa.me/526141193335?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Smart%20Access" target="_blank" rel="noopener" class="header-cta tap inline-flex items-center justify-center rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold px-4 whitespace-nowrap shrink-0 transition-colors"><span class="hidden sm:inline">Pedir informes</span><span class="sm:hidden">Informes</span></a>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav lg:hidden rounded-2xl border border-white/15 bg-navy-900/95 p-3 shadow-xl max-h-[calc(100svh-6rem)] overflow-y-auto" aria-label="Navegación móvil" hidden>
+      <a href="index.html#inicio">Inicio</a>
+      <a href="control-de-accesos.html">Control de Accesos</a>
+      <a href="asistencias.html">Asistencias · Checador</a>
+      <a href="demo.html">Demo interactivo</a>
+      <a href="index.html#precios">Precios</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="politicas.html">Políticas</a>
+    </nav>
+  </div>
+</header>
+
     <div class="wrap">
-      <header class="topbar">
-        <div class="brand">
-          <img class="brand-logo" src="assets/images/logo-icon.png" alt="Smart Access Control" />
-        </div>
-        <a class="demo-tag" href="index.html" style="margin-left:0;text-decoration:none">← Volver a la página principal</a>
-        <span class="demo-tag"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a44 44 0 1 1-31.1 12.9"/><path d="M50 17a33 33 0 1 1-23.3 9.7"/><path d="M50 28a22 22 0 1 1-15.6 6.5"/><path d="M50 39a11 11 0 1 1-7.8 3.2"/><circle cx="50" cy="50" r="2.6"/></svg>Demostración virtual interactiva</span>
-      </header>
+      <div class="demo-context"><span class="demo-tag">Demostración virtual interactiva</span><span class="demo-context-note">Datos de ejemplo · Explora las funciones</span></div>
 
       <section class="hero">
         <svg class="hero-print" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a44 44 0 1 1-31.1 12.9"/><path d="M50 17a33 33 0 1 1-23.3 9.7"/><path d="M50 28a22 22 0 1 1-15.6 6.5"/><path d="M50 39a11 11 0 1 1-7.8 3.2"/><circle cx="50" cy="50" r="2.6"/></svg>
@@ -512,10 +571,22 @@
         </div>
       </main>
 
-      <footer class="brand-foot">
-        <span><svg class="foot-print" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a44 44 0 1 1-31.1 12.9"/><path d="M50 17a33 33 0 1 1-23.3 9.7"/><path d="M50 28a22 22 0 1 1-15.6 6.5"/><path d="M50 39a11 11 0 1 1-7.8 3.2"/><circle cx="50" cy="50" r="2.6"/></svg>Smart Access Control · Control de accesos y asistencias</span>
-        <span><a href="https://smartaccess.mx" target="_blank" rel="noopener">smartaccess.mx</a> · <a href="tel:+526144400040">614 440 00 40</a></span>
-      </footer>
+      <footer class="bg-navy-950 text-brand-100/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm font-semibold">
+    <p class="flex items-center gap-2.5">
+      <img src="assets/images/logo-icon.png" alt="" class="w-7 h-7 rounded-md bg-white p-0.5" />
+      © 2026 Smart Access Control · Chihuahua, México
+    </p>
+    <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Pie de página">
+      <a href="index.html" class="hover:text-white py-1">Inicio</a>
+      <a href="control-de-accesos.html" class="hover:text-white py-1">Control de Accesos</a>
+      <a href="asistencias.html" class="hover:text-white py-1">Asistencias · Checador</a>
+      <a href="demo.html" class="hover:text-white py-1">Demo</a>
+      <a href="index.html#contacto" class="hover:text-white py-1">Contacto</a>
+      <a href="politicas.html" class="hover:text-white py-1">Políticas</a>
+    </nav>
+  </div>
+</footer>
     </div>
 
     <!-- Modales a nivel de página: la hoja QR y la de pago viven fuera del
