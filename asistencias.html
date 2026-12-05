@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Smart Access Asistencias: reloj checador biométrico con reconocimiento facial y huella. Horas, retardos e incidencias en tiempo real y reportes listos para nómina." />
+<link rel="icon" href="data:," />
+
+<title>Smart Access Asistencias · Reloj checador biométrico</title>
+
+<!-- Tipografías -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tailwind.config.js"></script>
+
+
+
+  <link rel="stylesheet" href="assets/css/product-pages.css" />
+</head>
+<body class="bg-page text-ink font-sans">
+<header class="bg-navy-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between gap-3 py-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="Smart Access — página principal">
+        <span class="grid place-items-center w-10 h-10 rounded-xl bg-white shadow-card overflow-hidden">
+          <img src="assets/images/logo-icon.png" alt="" class="w-8 h-8 object-contain" />
+        </span>
+        <span class="leading-none">
+          <span class="block font-display font-bold text-[17px] tracking-tight text-white">smart access</span>
+          <span class="block text-[11px] font-semibold tracking-[.22em] uppercase text-brand-200">control</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-[15px] font-semibold text-brand-100/90" aria-label="Principal">
+        <a href="index.html" class="hover:text-white">Inicio</a>
+        <a href="control-de-accesos.html" class="hover:text-white">Control de Accesos</a>
+        <a href="asistencias.html" class="hover:text-white">Asistencias · Checador</a>
+        <a href="#precios" class="hover:text-white">Precios</a>
+        <a href="demo.html" class="hover:text-white">Demo</a>
+        <a href="index.html#contacto" class="hover:text-white">Contacto</a>
+        <a href="politicas.html" class="hover:text-white">Políticas</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        
+        <button type="button" id="mobileMenuToggle" aria-controls="mobileNav" aria-expanded="false" aria-label="Abrir menú" class="tap grid place-items-center w-11 h-11 shrink-0 rounded-full border border-white/25 text-brand-100 hover:text-white transition-colors md:hidden">
+          <svg class="menu-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-close hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <button type="button" id="themeToggle" aria-pressed="false" aria-label="Cambiar a modo oscuro" class="tap grid place-items-center w-11 h-11 shrink-0 rounded-full border border-white/25 text-brand-100 hover:text-white transition-colors">
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="https://wa.me/526141193335?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Smart%20Access" target="_blank" rel="noopener" class="tap inline-flex items-center rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold px-5 transition-colors">Pedir informes</a>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav md:hidden mt-3 mb-3 rounded-2xl border border-white/15 bg-navy-900/95 p-3 shadow-xl max-h-[calc(100svh-6rem)] overflow-y-auto" aria-label="Navegación móvil" hidden>
+      <a href="index.html#inicio">Inicio</a>
+      <a href="control-de-accesos.html">Control de Accesos</a>
+      <a href="asistencias.html">Asistencias · Checador</a>
+      <a href="demo.html">Demo interactivo</a>
+      <a href="index.html#precios">Precios</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="politicas.html">Políticas</a>
+    </nav>
+  </div>
+</header>
+<main>
+<!-- ================= ASISTENCIAS · PRODUCTO INDEPENDIENTE ================= -->
+<section id="asistencias" class="py-20 lg:py-28 bg-emerald-700/[.04] dark:bg-emerald-400/[.03] border-y border-emerald-600/15">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl reveal">
+      <p class="text-[13px] font-extrabold tracking-[.18em] uppercase text-emerald-600">Asistencias · Para empresas</p>
+      <h2 class="mt-4 font-display font-extrabold tracking-tight text-4xl sm:text-5xl leading-[1.08]">Smart Access Asistencias: el reloj checador de tu empresa</h2>
+      <p class="mt-5 text-lg text-muted leading-relaxed">La pregunta aquí es simple: ¿a qué hora entró tu personal a trabajar? El reloj se instala en tu empresa, cada quien checa con su rostro o su huella, y tú ves las horas en tiempo real, sin capturar nada a mano.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 reveal">
+        <img src="img/reloj-checador.webp" alt="Ilustración: un empleado registra su entrada frente a un reloj checador con reconocimiento facial y huella" class="w-full rounded-[28px] shadow-card border border-line" loading="lazy" />
+        <ul class="mt-7 space-y-3.5 text-[16px] font-semibold">
+          <li class="flex gap-3"><span class="grid place-items-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 shrink-0 mt-0.5"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Reconocimiento biométrico facial y de huella: nadie checa por otro</li>
+          <li class="flex gap-3"><span class="grid place-items-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 shrink-0 mt-0.5"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Horas trabajadas, retardos e incidencias en tiempo real</li>
+          <li class="flex gap-3"><span class="grid place-items-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 shrink-0 mt-0.5"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Reportes listos para nómina, sin capturar nada a mano</li>
+          <li class="flex gap-3"><span class="grid place-items-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 shrink-0 mt-0.5"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Sirve igual para una empresa que para el personal de un fraccionamiento</li>
+        </ul>
+        <a href="https://wa.me/526141193335?text=Hola%2C%20quiero%20cotizar%20Smart%20Access%20Asistencias%20(reloj%20checador%20biom%C3%A9trico)%20para%20mi%20empresa" target="_blank" rel="noopener" class="tap mt-7 inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-6 font-bold transition-colors">
+          Cotizar Asistencias por WhatsApp
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <!-- Demo propio de Asistencias (separado del demo de accesos) -->
+      <div class="lg:col-span-7 reveal">
+        <div class="rounded-[28px] bg-navy-900 text-white p-6 sm:p-8 shadow-soft">
+          <p class="text-[12px] font-extrabold tracking-[.16em] uppercase text-emerald-300">Demo de Asistencias</p>
+          <h3 class="mt-2 font-display font-bold text-2xl">Así se checa una entrada</h3>
+          <p class="mt-2 text-brand-100/75 leading-relaxed text-[15px]">Toca la huella para simular la checada de un empleado; en el equipo real basta acercar el rostro o poner el dedo.</p>
+          <div class="mt-6 flex flex-col sm:flex-row items-center gap-7">
+            <div class="flex flex-col items-center shrink-0">
+              <button type="button" id="btnFinger2" class="finger-btn2 relative w-[118px] h-[118px] rounded-full bg-emerald-600 grid place-items-center" aria-label="Checar entrada con huella (demo de Asistencias)">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.2 6"/><path d="M12 11a3 3 0 0 0-3 3c0 3-.4 5-1.1 6.5"/><path d="M12 8a6 6 0 0 1 6 6c0 2.8-.3 4.8-.8 6.5"/><path d="M12 8a6 6 0 0 0-6 6c0 1.8-.1 3.4-.5 5"/><path d="M12 5a9 9 0 0 1 9 9c0 2.2-.2 4-.6 5.6"/><path d="M12 5a9 9 0 0 0-9 9c0 .9 0 1.8-.1 2.6"/><path d="M12 14v3c0 1.8-.2 3.3-.7 4.6"/></svg>
+              </button>
+              <p id="fingerMsg2" class="mt-3.5 font-bold text-[15px] text-center min-h-[22px]" role="status">Toca para checar entrada</p>
+            </div>
+            <div class="flex-1 w-full">
+              <p class="text-[12px] font-extrabold tracking-[.14em] uppercase text-brand-200/60">Registros de hoy · tu empresa</p>
+              <ul id="checkFeed2" class="mt-2.5 space-y-2 text-[13.5px]">
+                <li class="flex justify-between gap-3 rounded-xl bg-white/[.05] px-3.5 py-2.5"><span>Empleado de almacén · entrada</span><span class="text-brand-200/60 font-semibold shrink-0">07:58</span></li>
+                <li class="flex justify-between gap-3 rounded-xl bg-white/[.05] px-3.5 py-2.5"><span>Empleado de oficina · entrada</span><span class="text-brand-200/60 font-semibold shrink-0">08:03</span></li>
+                <li class="flex justify-between gap-3 rounded-xl bg-white/[.05] px-3.5 py-2.5"><span>Guardia turno matutino · entrada</span><span class="text-brand-200/60 font-semibold shrink-0">06:58</span></li>
+              </ul>
+              <p class="mt-3.5 text-[13px] text-brand-100/55 font-medium">Al cierre, estas horas salen en el reporte de nómina sin que nadie las capture.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 grid sm:grid-cols-3 gap-4 text-[15px]">
+          <div class="rounded-2xl bg-card border border-line p-4"><p class="font-display font-bold">1 · Se instala el equipo</p><p class="mt-1 text-muted leading-snug">El reloj queda en la entrada de tu empresa y se da de alta a tu personal.</p></div>
+          <div class="rounded-2xl bg-card border border-line p-4"><p class="font-display font-bold">2 · Cada quien checa</p><p class="mt-1 text-muted leading-snug">Rostro o huella, en segundos, sin tarjetas que se presten.</p></div>
+          <div class="rounded-2xl bg-card border border-line p-4"><p class="font-display font-bold">3 · Nómina lista</p><p class="mt-1 text-muted leading-snug">Horas, retardos e incidencias salen en reporte, listos para pagar.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRECIOS · ASISTENCIAS ================= -->
+<section id="precios" class="pb-20 lg:pb-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl reveal">
+      <p class="text-[13px] font-extrabold tracking-[.18em] uppercase text-emerald-600">Precios · Asistencias</p>
+      <h2 class="mt-4 font-display font-extrabold tracking-tight text-4xl sm:text-5xl leading-[1.08]">Pagas según el tamaño de tu equipo</h2>
+      <p class="mt-5 text-lg text-muted leading-relaxed">Control de asistencia con Smart Access Assistance: registra, gestiona y monitorea la asistencia de tu equipo en un solo lugar. El costo es mensual y depende de cuántos empleados checan.</p>
+    </div>
+
+    <div class="mt-10 grid lg:grid-cols-12 gap-5 items-start">
+      <!-- Tabla de precios -->
+      <div class="lg:col-span-7 reveal">
+        <div class="overflow-hidden rounded-3xl border border-line bg-card shadow-card">
+          <table class="w-full text-[15.5px]">
+            <caption class="sr-only">Costo mensual de Smart Access Asistencias según el número de empleados</caption>
+            <thead>
+              <tr class="bg-emerald-600 text-white text-left">
+                <th scope="col" class="px-5 sm:px-6 py-4 font-display font-bold text-base">Empleados</th>
+                <th scope="col" class="px-5 sm:px-6 py-4 font-display font-bold text-base text-right">Costo mensual</th>
+              </tr>
+            </thead>
+            <tbody class="font-semibold divide-y divide-line">
+              <tr><td class="px-5 sm:px-6 py-3">10</td><td class="px-5 sm:px-6 py-3 text-right font-display font-bold text-base">$250</td></tr>
+              <tr class="bg-brand-50/60 dark:bg-white/[.03]"><td class="px-5 sm:px-6 py-3">20</td><td class="px-5 sm:px-6 py-3 text-right font-display font-bold text-base">$480</td></tr>
+              <tr><td class="px-5 sm:px-6 py-3">35</td><td class="px-5 sm:px-6 py-3 text-right font-display font-bold text-base">$805</td></tr>
+              <tr class="bg-brand-50/60 dark:bg-white/[.03]"><td class="px-5 sm:px-6 py-3">50</td><td class="px-5 sm:px-6 py-3 text-right font-display font-bold text-base">$1,050</td></tr>
+              <tr><td class="px-5 sm:px-6 py-3">100</td><td class="px-5 sm:px-6 py-3 text-right font-display font-bold text-base">$1,950</td></tr>
+              <tr class="bg-brand-50/60 dark:bg-white/[.03]"><td class="px-5 sm:px-6 py-3">150</td><td class="px-5 sm:px-6 py-3 text-right font-display font-bold text-base">$2,775</td></tr>
+              <tr><td class="px-5 sm:px-6 py-3">Ilimitada</td><td class="px-5 sm:px-6 py-3 text-right font-display font-bold text-base">$3,050</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-[15px] text-muted font-semibold">Precios más IVA.</p>
+      </div>
+
+      <!-- Pago anual + todo lo que incluye -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="reveal rounded-3xl bg-emerald-600 text-white p-7 sm:p-8 shadow-card">
+          <p class="font-display font-extrabold text-2xl leading-tight">Opción de pago anual</p>
+          <p class="mt-2 text-emerald-50/90 leading-relaxed">Si pagas el año completo, <strong>se descuenta una mensualidad</strong>: pagas 11 meses y usas los 12.</p>
+          <a href="https://wa.me/526141193335?text=Hola%2C%20quiero%20el%20pago%20anual%20de%20Smart%20Access%20Asistencias%20para%20mi%20empresa" target="_blank" rel="noopener" class="tap mt-6 inline-flex items-center justify-center rounded-full bg-white text-emerald-700 px-6 font-bold hover:bg-emerald-50 transition-colors w-full sm:w-auto">Quiero el pago anual</a>
+        </div>
+        <div class="reveal rounded-3xl bg-card border border-line p-7 sm:p-8 shadow-card">
+          <p class="text-[13px] font-extrabold tracking-[.18em] uppercase text-emerald-600">Todos los planes incluyen</p>
+          <ul class="mt-4 space-y-3 text-[15px] font-semibold">
+            <li class="flex gap-2.5"><span class="text-emerald-500 font-extrabold shrink-0">✓</span>Checadas biométricas con reconocimiento facial</li>
+            <li class="flex gap-2.5"><span class="text-emerald-500 font-extrabold shrink-0">✓</span>Horarios y tolerancias por turno</li>
+            <li class="flex gap-2.5"><span class="text-emerald-500 font-extrabold shrink-0">✓</span>Expedientes de empleados centralizados</li>
+            <li class="flex gap-2.5"><span class="text-emerald-500 font-extrabold shrink-0">✓</span>Reportes exportables por periodo o departamento</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pb-20 lg:pb-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-[28px] bg-navy-900 text-white p-8 sm:p-12 reveal">
+      <h2 class="font-display font-extrabold tracking-tight text-3xl sm:text-4xl leading-[1.12]">¿Lo quieres en tu empresa?</h2>
+      <p class="mt-4 text-brand-100/80 text-lg leading-relaxed max-w-2xl">Cuéntanos cuántos empleados checan y en qué sucursales. Te armamos la propuesta de Asistencias sin compromiso. ¿También administras un fraccionamiento? Conoce <a href="control-de-accesos.html" class="font-bold text-white underline underline-offset-4">Control de Accesos</a>.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="https://wa.me/526141193335?text=Hola%2C%20quiero%20cotizar%20Smart%20Access%20Asistencias%20(reloj%20checador%20biom%C3%A9trico)%20para%20mi%20empresa" target="_blank" rel="noopener" class="tap inline-flex items-center rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-6 font-bold transition-colors">Cotizar por WhatsApp</a>
+        <a href="index.html#contacto" class="tap inline-flex items-center rounded-full border border-white/25 hover:border-white/50 px-6 font-bold transition-colors">Ver contacto</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="bg-navy-950 text-brand-100/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm font-semibold">
+    <p class="flex items-center gap-2.5">
+      <img src="assets/images/logo-icon.png" alt="" class="w-7 h-7 rounded-md bg-white p-0.5" />
+      © 2026 Smart Access Control · Chihuahua, México
+    </p>
+    <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Pie de página">
+      <a href="index.html" class="hover:text-white py-1">Inicio</a>
+      <a href="control-de-accesos.html" class="hover:text-white py-1">Control de Accesos</a>
+      <a href="asistencias.html" class="hover:text-white py-1">Asistencias · Checador</a>
+      <a href="#precios" class="hover:text-white py-1">Precios</a>
+      <a href="demo.html" class="hover:text-white py-1">Demo</a>
+      <a href="index.html#contacto" class="hover:text-white py-1">Contacto</a>
+      <a href="politicas.html" class="hover:text-white py-1">Políticas</a>
+    </nav>
+  </div>
+</footer>
+
+
+
+  <script src="assets/js/asistencias.js"></script>
+</body>
+</html>
