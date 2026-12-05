@@ -110,6 +110,7 @@
     if(closeIcon)closeIcon.classList.toggle("hidden",!open);
   }
   toggle.addEventListener("click",function(){setOpen(toggle.getAttribute("aria-expanded")!=="true");});
+  document.addEventListener("click",function(event){if(!menu.hidden&&!menu.contains(event.target)&&!toggle.contains(event.target))setOpen(false);});
   menu.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){setOpen(false);});});
   document.addEventListener("keydown",function(event){if(event.key==="Escape")setOpen(false);});
   var desktop=window.matchMedia("(min-width: 1280px)");
