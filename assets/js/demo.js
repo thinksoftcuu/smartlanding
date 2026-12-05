@@ -814,3 +814,21 @@
           reportBtnText.textContent = show ? "Ocultar reporte" : "Ver reporte";
         });
       })();
+/* Encabezado compartido: tema y navegación móvil */
+(function(){
+ "use strict";
+ var root=document.documentElement,theme=document.getElementById("themeToggle");
+ if(theme){
+  function sync(){var dark=root.classList.contains("dark");theme.setAttribute("aria-pressed",dark?"true":"false");theme.setAttribute("aria-label",dark?"Cambiar a modo claro":"Cambiar a modo oscuro");var m=theme.querySelector(".icon-moon"),s=theme.querySelector(".icon-sun");if(m&&s){m.classList.toggle("hidden",dark);s.classList.toggle("hidden",!dark);}}
+  theme.addEventListener("click",function(){var dark=!root.classList.contains("dark");root.classList.toggle("dark",dark);root.style.colorScheme=dark?"dark":"light";sync();});sync();
+ }
+ var toggle=document.getElementById("mobileMenuToggle"),menu=document.getElementById("mobileNav");
+ if(toggle&&menu){
+  var openIcon=toggle.querySelector(".menu-open"),closeIcon=toggle.querySelector(".menu-close");
+  function setOpen(open){menu.hidden=!open;toggle.setAttribute("aria-expanded",open?"true":"false");toggle.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");if(openIcon)openIcon.classList.toggle("hidden",open);if(closeIcon)closeIcon.classList.toggle("hidden",!open);}
+  toggle.addEventListener("click",function(){setOpen(toggle.getAttribute("aria-expanded")!=="true");});
+  document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target)&&!toggle.contains(e.target))setOpen(false);});
+  menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setOpen(false);});});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false);});
+ }
+})();
