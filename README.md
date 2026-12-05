@@ -23,7 +23,5 @@ El encabezado principal tiene navegación de escritorio y menú móvil accesible
 
 ## Contacto
 
-- WhatsApp: 614 119 3335
-- Teléfono: 614 440 0040
 - Correo: contacto@smartaccess.mx
 - Web: https://smartaccess.mx
